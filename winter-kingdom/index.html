@@ -14,7 +14,7 @@
 <style>
 :root{--ink:#1c2560;--ice:#f6faff;--line:#b5cbef;--sun:#ffd766;--sun2:#d99a1c;--deep:#28459a;--rose:#ff6f91}
 *{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#28459a;overscroll-behavior:none}
+html,body{height:100%;overflow:hidden;background:linear-gradient(#121a4d 50%,#cfe0f8 50%);overscroll-behavior:none}
 body{font:400 34px/1.35 Jua,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;word-break:keep-all}
 button,input{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer;touch-action:none;padding:0}
@@ -658,7 +658,7 @@ let works = store.get(LK, []).map(clean).filter(Boolean), onWorks = null, online
 const keep = () => store.set(LK, works), changed = () => onWorks && onWorks();
 function addWork(w) { works.push(w); if (!keep()) { works.pop(); keep(); return false; } changed(); pushAll(); return true; }
 const api = (p, o) => fetch('api/' + p, { ...o, signal: AbortSignal.timeout?.(8000) }).then(r => { if (!r.ok) throw r.status; return r.json(); });
-let busy = false;
+let busy = false, noServer = false;
 async function pushAll() {
   if (!online || busy) return; busy = true; let w;
   try { // 보내는 동안 새로 저장된 작품까지 남김없이 보냄
@@ -671,11 +671,11 @@ async function pushAll() {
   keep(); busy = false; changed();
 }
 async function pull() {
-  if (!/^http/.test(location.protocol)) return;
+  if (noServer || !/^http/.test(location.protocol)) return;
   try {
     if (!online) { const i = await api('info'); if (i.app !== 'winter-kingdom') return; online = true; urls = i.urls; rev = ''; await pushAll(); }
     await pushAll(); const r = await api('works?rev=' + encodeURIComponent(rev)); if (r.works && !busy) { rev = r.rev; const have = new Map(works.map(w => [w.id, w])); works = [...works.filter(w => !w.synced && !r.works.some(q => q.id === w.id)), ...r.works.map(w => have.get(w.id) || clean(w)).filter(Boolean).map(w => (w.synced = true, w))].sort((a, b) => a.at - b.at); keep(); changed(); }
-  } catch { if (online) { online = false; changed(); } }
+  } catch (e) { if (e === 404) noServer = true; /* 공유 서버가 없는 사이트면 더 묻지 않음 */ if (online) { online = false; changed(); } }
 }
 (async function poll() { await pull(); setTimeout(poll, online ? 3000 : 15000); })();
 async function delWork(w) { if (w.synced && /^http/.test(location.protocol)) { try { await api('works/' + w.id, { method: 'DELETE' }); } catch { toast('공유 서버에 연결되지 않아 지울 수 없어요.'); return false; } } works = works.filter(q => q.id !== w.id); keep(); changed(); return true; }
@@ -750,7 +750,8 @@ function openTeach() {
 /* ===== 9. 시작 ===== */
 $('#homeB').innerHTML = I.home; $('#talkB').innerHTML = I.talk; $('#fullB').innerHTML = I.full; const mu = () => $('#soundB').innerHTML = muted ? I.off : I.on; mu();
 on($('#homeB'), () => go('hub')); on($('#talkB'), openTeach); on($('#soundB'), () => { muted = !muted; store.set('wk.mute', muted); mu(); S.tap(); });
-const D = document, FE = D.documentElement; if (!FE.requestFullscreen && !FE.webkitRequestFullscreen) $('#fullB').hidden = true; on($('#fullB'), () => { const f = D.fullscreenElement || D.webkitFullscreenElement; try { (f ? D.exitFullscreen || D.webkitExitFullscreen : FE.requestFullscreen || FE.webkitRequestFullscreen).call(f ? D : FE)?.catch?.(() => { }); } catch { } });
+const D = document, FE = D.documentElement; if (!(D.fullscreenEnabled || D.webkitFullscreenEnabled)) $('#fullB').hidden = true;
+if (self !== top) $('#homeB').style.left = '132px'; /* 놀이터 틀(🏠) 안에서 열리면 단추가 겹치지 않게 비킴 */ on($('#fullB'), () => { const f = D.fullscreenElement || D.webkitFullscreenElement; try { (f ? D.exitFullscreen || D.webkitExitFullscreen : FE.requestFullscreen || FE.webkitRequestFullscreen).call(f ? D : FE)?.catch?.(() => { }); } catch { } });
 addEventListener('resize', fit); addEventListener('contextmenu', e => e.preventDefault()); addEventListener('dblclick', e => e.preventDefault());
 for (const e of ['gesturestart', 'touchmove']) addEventListener(e, v => { if (!v.target.closest?.('#teach')) v.preventDefault(); }, { passive: false });
 fit(); go('title');
