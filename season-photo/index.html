@@ -152,17 +152,17 @@ const IDLE = 3 * 60 * 1000;   // 이만큼 만지지 않으면 사진을 지울�
 /* art: true 인 컨셉은 frames/ 폴더의 그림(이름-v.webp, 이름-v-top.webp, 이름-h.webp, 이름-h-top.webp)을 쓴다.
    그림이 없는 컨셉은 sky(바탕색), pat(무늬), floor(땅 색), hero(아래 주인공)로 그린다. */
 const CONCEPTS = {
-  space: { group: 'dream', name: '우주 탐험대', icon: '🚀', ink: '#4a3a9a', sky: ['#1c1f5e', '#7a48ae'], pat: '⭐ ✨ 🌟', floor: '#ffd87a', hero: '🚀 👽', stickers: '🚀 🛸 👽 👾 🌍 🌙 ☄️ 🔭 🤖 🌞',
+  space: { group: 'dream', art: true, name: '우주 탐험대', icon: '🚀', ink: '#4a3a9a', sky: ['#1c1f5e', '#7a48ae'], pat: '⭐ ✨ 🌟', floor: '#ffd87a', hero: '🚀 👽', stickers: '🚀 🛸 👽 👾 🌍 🌙 ☄️ 🔭 🤖 🌞',
     asks: ['우주에서는 어떻게 걸을까요?', '외계인을 만나면 뭐라고 인사할까요?', '로켓은 어떻게 날아갈까요?', '몸이 둥둥 뜨면 어떤 모습일까요?', '반짝이는 별을 보면 어떤 얼굴이 될까요?', '우주에서 가장 하고 싶은 것은 무엇인가요?'] },
-  dino: { group: 'dream', name: '공룡 시대', icon: '🦖', ink: '#2f6b34', sky: ['#dff2b8', '#a9d98a'], pat: '🌿 🍃 🌱', floor: '#6fae55', hero: '🦖 🦕', stickers: '🦖 🦕 🌋 🥚 🌿 🌴 🍃 🐊 🐢 🍖',
+  dino: { group: 'dream', art: true, name: '공룡 시대', icon: '🦖', ink: '#2f6b34', sky: ['#dff2b8', '#a9d98a'], pat: '🌿 🍃 🌱', floor: '#6fae55', hero: '🦖 🦕', stickers: '🦖 🦕 🌋 🥚 🌿 🌴 🍃 🐊 🐢 🍖',
     asks: ['공룡은 어떤 소리를 낼까요?', '가장 큰 공룡은 어떻게 걸을까요?', '날개 달린 공룡은 어떻게 날까요?', '알에서 막 나온 아기 공룡은 어떤 모습일까요?', '화산이 펑 터지면 어떤 얼굴이 될까요?', '공룡 친구와 무엇을 하고 놀까요?'] },
-  ocean: { group: 'dream', name: '바닷속 여행', icon: '🐠', ink: '#17618c', sky: ['#a6e3f7', '#3d9fd6'], pat: '🐠 🐟 🐚', floor: '#ffe3a6', hero: '🐙 🐢', stickers: '🐠 🐟 🐡 🐙 🦀 🐬 🐳 🦈 🐚 🐢',
+  ocean: { group: 'dream', art: true, name: '바닷속 여행', icon: '🐠', ink: '#17618c', sky: ['#a6e3f7', '#3d9fd6'], pat: '🐠 🐟 🐚', floor: '#ffe3a6', hero: '🐙 🐢', stickers: '🐠 🐟 🐡 🐙 🦀 🐬 🐳 🦈 🐚 🐢',
     asks: ['문어는 어떻게 움직일까요?', '상어를 만나면 어떤 얼굴이 될까요?', '물속에서는 어떻게 헤엄칠까요?', '꽃게는 어떻게 걸을까요?', '물고기는 입을 어떻게 움직일까요?', '바닷속 친구에게 어떻게 인사할까요?'] },
-  kingdom: { group: 'dream', name: '왕국 파티', icon: '👑', ink: '#7a3fa3', sky: ['#efe0ff', '#cfb0f2'], pat: '💎 ✨ 👑', floor: '#ffffff', hero: '🏰 🎁', stickers: '👑 💎 💍 🏰 🦄 🔔 🌹 🎩 🐴 🍰',
+  kingdom: { group: 'dream', art: true, name: '왕국 파티', icon: '👑', ink: '#7a3fa3', sky: ['#efe0ff', '#cfb0f2'], pat: '💎 ✨ 👑', floor: '#ffffff', hero: '🏰 🎁', stickers: '👑 💎 💍 🏰 🦄 🔔 🌹 🎩 🐴 🍰',
     asks: ['임금님은 어떻게 앉을까요?', '파티에서는 어떤 춤을 출까요?', '왕관을 쓰면 어떤 얼굴이 될까요?', '손님에게 어떻게 인사할까요?', '요술봉이 있다면 무엇을 하고 싶나요?', '왕국을 지키는 기사는 어떤 모습일까요?'] },
-  animal: { group: 'dream', name: '동물 친구들', icon: '🐻', ink: '#8f5a2c', sky: ['#fff3dc', '#f3d9ae'], pat: '🐾 🐾 🍀', floor: '#a8d58a', hero: '🐻 🐰', stickers: '🐶 🐱 🐰 🐻 🐼 🦁 🐯 🐵 🐸 🐾',
+  animal: { group: 'dream', art: true, name: '동물 친구들', icon: '🐻', ink: '#8f5a2c', sky: ['#fff3dc', '#f3d9ae'], pat: '🐾 🐾 🍀', floor: '#a8d58a', hero: '🐻 🐰', stickers: '🐶 🐱 🐰 🐻 🐼 🦁 🐯 🐵 🐸 🐾',
     asks: ['토끼 귀는 어떻게 만들까요?', '사자는 어떤 표정일까요?', '코끼리 코는 어떻게 움직일까요?', '고양이는 어떻게 기지개를 켤까요?', '개구리는 어떻게 뛸까요?', '가장 좋아하는 동물은 어떤 모습인가요?'] },
-  birthday: { group: 'dream', name: '생일 파티', icon: '🎂', ink: '#c2437a', sky: ['#fff6cf', '#ffe0ea'], pat: '🎈 🎉 🍬', floor: '#ffadc6', hero: '🎂 🎁', stickers: '🎂 🎈 🎁 🎉 🎊 🍰 🍭 🍬 🍓 🎶',
+  birthday: { group: 'dream', art: true, name: '생일 파티', icon: '🎂', ink: '#c2437a', sky: ['#fff6cf', '#ffe0ea'], pat: '🎈 🎉 🍬', floor: '#ffadc6', hero: '🎂 🎁', stickers: '🎂 🎈 🎁 🎉 🎊 🍰 🍭 🍬 🍓 🎶',
     asks: ['촛불을 어떻게 끌까요?', '친구를 어떻게 축하해 줄까요?', '선물을 받으면 어떤 얼굴이 될까요?', '맛있는 케이크를 먹으면 어떤 얼굴이 될까요?', '생일 축하 춤은 어떻게 출까요?', '고마운 마음을 어떻게 나타낼까요?'] },
   spring: { group: 'season', art: true, name: '봄 소풍', icon: '🌸', ink: '#b0486f', sky: ['#ffe3ee', '#fff8e6'], pat: '🌸 🌸 🌷', floor: '#b9e08f', hero: '🌷 🐣', stickers: '🌸 🌷 🌼 🌻 🦋 🐝 🐞 🐣 🌱 🍓',
     asks: ['꽃향기를 맡으면 어떤 얼굴이 될까요?', '나비처럼 어떻게 날아 볼까요?', '새싹은 어떻게 쏘옥 자라날까요?', '소풍 가서 무엇을 먹고 싶나요?', '꽃잎이 떨어지면 어떻게 받을까요?', '봄에게 어떻게 인사할까요?'] },
@@ -391,7 +391,7 @@ addEventListener('pageshow', (e) => { if (e.persisted) reset(); });
 
 const refresh = () => { if (screen === 'frame') drawFrames(); };
 show('shape'); loadArt(refresh);
-document.fonts.load('46px Jua', NAME + '0123456789.').then(refresh).catch(() => {});
+document.fonts.load('46px Jua', NAME + ' ·0123456789.' + Object.values(CONCEPTS).map((c) => c.name).join('')).then(refresh).catch(() => {});
 </script>
 </body>
 </html>
