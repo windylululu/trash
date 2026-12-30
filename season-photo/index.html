@@ -3,116 +3,125 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>계절 네컷 사진관</title>
+<title>고운꿈 네컷 사진관</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; overflow: hidden; }
-  body { font-family: 'Jua', 'Malgun Gothic', sans-serif; color: #3b3355; background: var(--bg, #e8f4fb); transition: background .4s;
-    -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  body { font-family: 'Jua', 'Malgun Gothic', sans-serif; color: #3b3355; background: #e8f4fb; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
   [hidden] { display: none !important; }
   button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; }
   button:focus-visible { outline: 5px solid #3b3355; outline-offset: 3px; }
+  button:disabled { opacity: .4; }
   /* 왼쪽 위는 놀이터의 🏠 단추 자리라 비워 둔다 */
   header { height: 84px; padding: 0 16px 0 90px; display: flex; align-items: center; gap: 12px; }
-  h1 { flex: 1; font-size: clamp(1.4rem, 3.4vw, 2.4rem); font-weight: normal; word-break: keep-all; }
+  h1 { flex: 1; font-size: clamp(1.3rem, 3.2vw, 2.3rem); font-weight: normal; word-break: keep-all; }
   header button { background: #fff; border-radius: 30px; min-height: 56px; padding: 0 20px; font-size: 1.2rem; white-space: nowrap; }
-  .screen { height: calc(100% - 84px); padding: 0 20px 20px; }
-  .big { background: #ffcf4d; border-radius: 36px; min-height: 76px; padding: 0 38px; font-size: clamp(1.4rem, 2.8vw, 2rem); box-shadow: 0 7px 0 #d9a21c; }
+  .screen { height: calc(100% - 84px); padding: 0 20px 20px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .big { background: #ffcf4d; border-radius: 36px; min-height: 72px; padding: 0 34px; font-size: clamp(1.3rem, 2.6vw, 1.9rem); box-shadow: 0 7px 0 #d9a21c; flex-shrink: 0; }
   .big:active { transform: translateY(5px); box-shadow: 0 2px 0 #d9a21c; }
   .plain { background: #fff; box-shadow: 0 7px 0 rgba(0,0,0,.13); }
-
-  #start { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 10px; overflow: auto; }
   .row { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
-  .pick { background: #fff; border-radius: 28px; padding: 12px; border: 7px solid transparent; font-size: 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .pick[aria-pressed=true] { border-color: #ff8f5a; }
-  #seasons canvas { height: 24vh; width: auto; border-radius: 16px; display: block; }
-  #seasons.h canvas { height: 15vh; }
-  #shapes .pick { flex-direction: row; padding: 12px 26px; gap: 16px; }
-  .ico { display: grid; gap: 4px; background: #cfe3f1; padding: 5px; border-radius: 6px; }
-  .ico i { background: #fff; border-radius: 2px; }
-  .ico.v { width: 38px; height: 68px; } .ico.h { width: 88px; height: 50px; grid-template-columns: repeat(4, 1fr); }
+  canvas, img { display: block; }
 
-  #shoot { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-  #ask { font-size: clamp(1.5rem, 3.6vw, 2.5rem); text-align: center; min-height: 2.5em; display: grid; place-items: center; word-break: keep-all; }
-  #finder { position: relative; width: min(94vw, calc((100vh - 330px) * var(--r))); aspect-ratio: var(--r); background: #2c2740; border-radius: 28px; overflow: hidden; border: 8px solid #fff; }
-  video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #shape { justify-content: center; }
+  #shape .row { gap: 5vw; }
+  .shape { background: #fff; border-radius: 40px; width: min(38vw, 420px); height: min(60vh, 440px); display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; font-size: clamp(1.6rem, 3.4vw, 2.6rem); box-shadow: 0 8px 0 rgba(0,0,0,.12); }
+  .shape:active { transform: translateY(6px); }
+  .ico { display: grid; gap: 6px; background: #ffb98f; padding: 8px; border-radius: 10px; } .ico i { background: #fff; border-radius: 4px; }
+  .ico.v { width: 80px; height: 236px; padding-bottom: 26px; } .ico.h { width: 236px; height: 80px; grid-template-columns: repeat(4, 1fr); padding-bottom: 20px; }
+
+  #groups { display: flex; gap: 14px; }
+  #groups button { background: #fff; border-radius: 30px; min-height: 62px; padding: 0 28px; font-size: 1.5rem; border: 6px solid transparent; }
+  [aria-pressed=true] { border-color: #ff8f5a !important; }
+  #frames { flex: 1; min-height: 0; overflow: auto; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-content: safe center; }
+  #frames button { background: #fff; border-radius: 24px; padding: 10px; border: 7px solid transparent; font-size: clamp(1rem, 1.9vw, 1.4rem); display: flex; flex-direction: column; align-items: center; gap: 8px; word-break: keep-all; }
+  #frames canvas { border-radius: 10px; } #frames.v canvas { width: min(12vw, 15vh); } #frames.h canvas { width: min(26vw, 50vh); }
+
+  #ask { font-size: clamp(1.4rem, 3.4vw, 2.4rem); text-align: center; min-height: 2.5em; display: grid; place-items: center; word-break: keep-all; }
+  #finder { position: relative; width: min(94vw, calc((100vh - 330px) * var(--r))); aspect-ratio: var(--r); background: #2c2740; border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 8px #fff; }
+  video, #guide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   video.mirror { transform: scaleX(-1); }
-  #count { position: absolute; right: 16px; top: 8px; font-size: clamp(5rem, 15vh, 9rem); line-height: 1; color: #fff; -webkit-text-stroke: 5px #3b3355; paint-order: stroke fill; }
+  #count { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-size: clamp(4rem, 13vh, 8rem); line-height: 1; color: #fff; -webkit-text-stroke: 5px #3b3355; paint-order: stroke fill; }
   #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
   #flash.on { animation: fl .5s; } @keyframes fl { from { opacity: 1; } to { opacity: 0; } }
   #camfail { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; font-size: 1.2rem; padding: 14px; word-break: keep-all; }
-  #dots { display: flex; gap: 16px; font-size: 2rem; }
-  #dots span { width: 46px; height: 46px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 1.4rem; }
+  #dots { display: flex; gap: 14px; }
+  #dots span { width: 44px; height: 44px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 1.3rem; }
   #dots .done { background: #8fd694; } #dots .now { outline: 6px solid #ff8f5a; }
 
-  #review { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; }
-  #shots { display: grid; gap: 16px; } #shots.v { grid-template-columns: 1fr 1fr; } #shots.h { grid-template-columns: repeat(4, 1fr); }
-  #shots button { position: relative; background: #fff; padding: 8px; border-radius: 20px; }
-  #shots canvas { display: block; border-radius: 13px; } #shots.v canvas { width: min(42vw, 48vh); } #shots.h canvas { width: min(21vw, 36vh); }
-  #shots b { position: absolute; right: 14px; bottom: 14px; background: #fff; border-radius: 20px; padding: 6px 14px; font-weight: normal; font-size: 1.1rem; }
+  #choose .body { flex: 1; min-height: 0; width: 100%; display: flex; gap: 22px; align-items: center; justify-content: center; }
+  #choose.h .body { flex-direction: column; }
+  #mini { max-height: 100%; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.2); } #choose.v #mini { height: min(100%, 72vw); width: auto; } #choose.h #mini { width: min(80vw, 66vh); }
+  #shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } #choose.h #shots { grid-template-columns: repeat(6, 1fr); }
+  #shots button { position: relative; background: #fff; padding: 6px; border-radius: 20px; border: 6px solid transparent; }
+  #shots canvas { border-radius: 10px; } .v #shots canvas { width: min(21vw, 42vh); } .h #shots canvas { width: min(12vw, 30vh); }
+  #shots b { position: absolute; left: -4px; top: -4px; width: 60px; height: 60px; border-radius: 50%; background: #ff8f5a; color: #fff; font-weight: normal; font-size: 2.1rem; display: grid; place-items: center; }
 
-  #deco { display: flex; gap: 20px; }
+  #deco { flex-direction: row; align-items: stretch; gap: 18px; }
   #stage { flex: 1; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
-  #paper { max-width: 100%; max-height: 100%; border-radius: 14px; box-shadow: 0 6px 22px rgba(0,0,0,.22); touch-action: none; }
+  #paper { max-width: 100%; max-height: 100%; border-radius: 12px; box-shadow: 0 6px 22px rgba(0,0,0,.22); touch-action: none; }
   #tools { width: min(390px, 40vw); display: flex; flex-direction: column; gap: 12px; min-height: 0; }
-  #tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  #tabs button { background: #fff; border-radius: 18px; min-height: 60px; font-size: 1.15rem; border: 5px solid transparent; }
-  #tabs [aria-pressed=true] { border-color: #ff8f5a; }
+  #views { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 8px; }
+  #views button { background: #fff; border-radius: 18px; min-height: 60px; font-size: 1.25rem; border: 5px solid transparent; }
   #stickers { flex: 1; min-height: 0; overflow-y: auto; background: #fff; border-radius: 24px; padding: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); grid-auto-rows: 72px; gap: 4px; }
   #stickers button { background: none; font-size: 46px; line-height: 1; border-radius: 16px; } #stickers button:active { background: #fff0b8; }
   #edit { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  #edit button { background: #fff; border-radius: 18px; min-height: 68px; font-size: 1.05rem; } #edit button:disabled { opacity: .4; }
-  #edit span { display: block; font-size: 1.6rem; line-height: 1.1; }
+  #edit button { background: #fff; border-radius: 18px; min-height: 66px; font-size: 1.05rem; } #edit span { display: block; font-size: 1.6rem; line-height: 1.1; }
 
-  #done { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-  #resultBox { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
-  #result { max-width: 100%; max-height: 100%; border-radius: 14px; box-shadow: 0 6px 22px rgba(0,0,0,.22); }
   #ask2 { font-size: clamp(1.2rem, 2.6vw, 1.8rem); text-align: center; word-break: keep-all; }
+  #resultBox { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  #result { max-width: 100%; max-height: 100%; border-radius: 10px; box-shadow: 0 6px 22px rgba(0,0,0,.22); }
+  #sheet { display: none; }
 
   #pop { position: fixed; inset: 0; z-index: 5; background: rgba(40,30,70,.55); display: grid; place-items: center; }
-  #pop div { background: #fff; border-radius: 36px; padding: 36px; text-align: center; font-size: 1.8rem; display: grid; gap: 26px; word-break: keep-all; max-width: 90vw; }
-  @media (orientation: portrait) { #deco { flex-direction: column; } #tools { width: 100%; height: 42%; } #seasons canvas { height: 18vh; } #seasons.h canvas { height: 11vh; } }
+  #pop > div { background: #fff; border-radius: 36px; padding: 36px; text-align: center; font-size: 1.8rem; display: grid; gap: 26px; word-break: keep-all; max-width: 90vw; }
+  @media (orientation: portrait) { #deco { flex-direction: column; } #tools { width: 100%; height: 44%; }
+    #frames.v canvas { width: 17vw; } #frames.h canvas { width: 40vw; } .v #shots { grid-template-columns: 1fr 1fr !important; } .v #shots canvas { width: 29vw; } .h #shots { grid-template-columns: repeat(3, 1fr) !important; } .h #shots canvas { width: 24vw; } #choose.h #mini { width: 88vw; } }
   @media (prefers-reduced-motion: reduce) { #flash.on { animation: none; } }
-  @media print { @page { margin: 8mm; } html, body { height: auto; overflow: visible; background: #fff; }
-    body > :not(#done) { display: none !important; } #done { height: auto; padding: 0; } #done > :not(#resultBox) { display: none !important; }
-    #result { max-width: 100%; max-height: 92vh; box-shadow: none; } }
+  @media print { @page { size: A4 portrait; margin: 8mm; } html, body { height: auto; overflow: visible; background: #fff; }
+    body > :not(#sheet) { display: none !important; }
+    #sheet { display: flex; gap: 6mm; justify-content: center; } #sheet.h { flex-direction: column; align-items: center; }
+    #sheet.v img { height: 264mm; } #sheet.h img { width: 190mm; } }
 </style>
 </head>
 <body>
 <header>
-  <h1 id="title">📸 계절 네컷 사진관</h1>
+  <h1 id="title"></h1>
   <button id="sound" aria-pressed="true">🔊 소리</button>
   <button id="again" hidden>↩ 처음으로</button>
 </header>
 
-<section class="screen" id="start">
-  <div class="row" id="shapes">
-    <button class="pick" data-shape="v"><span class="ico v"><i></i><i></i><i></i><i></i></span>세로 네컷</button>
-    <button class="pick" data-shape="h"><span class="ico h"><i></i><i></i><i></i><i></i></span>가로 네컷</button>
+<section class="screen" id="shape">
+  <div class="row">
+    <button class="shape" data-shape="v"><span class="ico v"><i></i><i></i><i></i><i></i></span>세로 네컷</button>
+    <button class="shape" data-shape="h"><span class="ico h"><i></i><i></i><i></i><i></i></span>가로 네컷</button>
   </div>
-  <div class="row" id="seasons"></div>
+</section>
+
+<section class="screen" id="frame" hidden>
+  <div id="groups"></div><div id="frames"></div>
   <button class="big" id="go">📷 사진 찍으러 가기</button>
 </section>
 
 <section class="screen" id="shoot" hidden>
   <p id="ask" aria-live="polite"></p>
-  <div id="finder"><video id="video" playsinline muted autoplay></video><span id="count"></span><i id="flash"></i>
+  <div id="finder"><video id="video" playsinline muted autoplay></video><canvas id="guide"></canvas><span id="count"></span><i id="flash"></i>
     <div id="camfail" hidden><p id="failText"></p><button class="big" id="retry">다시 해 보기</button></div></div>
   <div id="dots"></div>
   <button class="big plain" id="flip">🔄 카메라 돌리기</button>
 </section>
 
-<section class="screen" id="review" hidden>
-  <div id="shots"></div>
-  <button class="big" id="toDeco">🎨 꾸미러 가기</button>
+<section class="screen" id="choose" hidden>
+  <div class="body"><canvas id="mini"></canvas><div id="shots"></div></div>
+  <div class="row"><button class="big plain" id="reshoot">📷 다시 찍기</button><button class="big" id="toDeco">🎨 꾸미러 가기</button></div>
 </section>
 
 <section class="screen" id="deco" hidden>
   <div id="stage"><canvas id="paper"></canvas></div>
   <div id="tools">
-    <div id="tabs"></div>
+    <div id="views"></div>
     <div id="stickers"></div>
     <div id="edit">
       <button data-do="big"><span>➕</span>크게</button><button data-do="small"><span>➖</span>작게</button>
@@ -123,145 +132,121 @@
 </section>
 
 <section class="screen" id="done" hidden>
-  <p id="ask2">어떤 사진이 가장 마음에 드나요? 친구에게 이야기해 볼까요?</p>
+  <p id="ask2">완성한 네컷을 누구에게 보여 주고 싶나요?</p>
   <div id="resultBox"><img id="result" alt="완성한 네컷 사진"></div>
   <div class="row"><button class="big plain" id="back">🎨 더 꾸미기</button><button class="big plain" id="save">💾 저장하기</button>
     <button class="big plain" id="print">🖨️ 인쇄하기</button><button class="big" id="next">👋 다음 친구</button></div>
 </section>
 
 <div id="pop" hidden><div role="dialog" aria-modal="true"><p id="popText"></p><span class="row"><button class="big" id="popStay"></button><button class="big plain" id="popGo">지우고 처음으로</button></span></div></div>
+<div id="sheet" aria-hidden="true"></div>
 
 <script>
 const $ = (id) => document.getElementById(id);
 
 /* ───── 선생님이 바꾸기 쉬운 곳 ───── */
-const FOOTER = '고운꿈반 네컷';
-const SECONDS = 5;            // 한 컷마다 세는 수
+const NAME = '고운꿈반 네컷';
+const SHOTS = 6;              // 찍는 장수 (컨셉마다 발문이 6개씩 있다)
+const SECONDS = 5;            // 한 장마다 세는 수
 const IDLE = 3 * 60 * 1000;   // 이만큼 만지지 않으면 사진을 지울지 묻는다
-const SEASONS = {
-  spring: { name: '봄', icon: '🌸', bg: '#fdeaf1', ink: '#a8446c', stickers: '🌸 🌷 🌼 🌻 🦋 🐝 🐞 🐣 🐥 🌱 🍓 🐰',
-    asks: ['꽃향기를 맡으면 어떤 얼굴이 될까요?', '나비처럼 날개를 펼쳐 볼까요?', '새싹은 어떻게 쏘옥 자라날까요?', '봄에게 어떻게 인사할까요?'] },
-  summer: { name: '여름', icon: '🌊', bg: '#dff4fc', ink: '#17618c', stickers: '🌞 🍉 🍦 🍧 🐬 🐠 🐙 🐳 🐚 🌊 🌴 🍍',
-    asks: ['시원한 수박을 먹으면 어떤 얼굴이 될까요?', '물속에서는 어떻게 헤엄칠까요?', '햇볕이 뜨거우면 어떻게 할까요?', '파도가 오면 어떻게 할까요?'] },
-  autumn: { name: '가을', icon: '🍁', bg: '#fdeed9', ink: '#8f4713', stickers: '🍁 🍂 🌰 🍎 🍐 🍇 🍠 🍄 🌾 🐿️ 🦔 🌕',
-    asks: ['낙엽이 떨어지면 어떻게 받을까요?', '다람쥐는 도토리를 어떻게 먹을까요?', '바람이 불면 나무는 어떻게 움직일까요?', '맛있는 열매를 보면 어떤 얼굴이 될까요?'] },
-  winter: { name: '겨울', icon: '⛄', bg: '#e3eefb', ink: '#2f4f8a', stickers: '⛄ ❄️ 🎄 🎁 🎅 🦌 🐧 🧣 🧤 🔔 🐻 ☕',
-    asks: ['추우면 몸을 어떻게 할까요?', '눈사람은 어떤 모양일까요?', '눈송이를 만나면 어떤 얼굴이 될까요?', '친구를 따뜻하게 해 주려면 어떻게 할까요?'] },
+/* art: true 인 컨셉은 frames/ 폴더의 그림(이름-v.webp, 이름-v-top.webp, 이름-h.webp, 이름-h-top.webp)을 쓴다.
+   그림이 없는 컨셉은 sky(바탕색), pat(무늬), floor(땅 색), hero(아래 주인공)로 그린다. */
+const CONCEPTS = {
+  space: { group: 'dream', name: '우주 탐험대', icon: '🚀', ink: '#4a3a9a', sky: ['#1c1f5e', '#7a48ae'], pat: '⭐ ✨ 🌟', floor: '#ffd87a', hero: '🚀 👽', stickers: '🚀 🛸 👽 👾 🌍 🌙 ☄️ 🔭 🤖 🌞',
+    asks: ['우주에서는 어떻게 걸을까요?', '외계인을 만나면 뭐라고 인사할까요?', '로켓은 어떻게 날아갈까요?', '몸이 둥둥 뜨면 어떤 모습일까요?', '반짝이는 별을 보면 어떤 얼굴이 될까요?', '우주에서 가장 하고 싶은 것은 무엇인가요?'] },
+  dino: { group: 'dream', name: '공룡 시대', icon: '🦖', ink: '#2f6b34', sky: ['#dff2b8', '#a9d98a'], pat: '🌿 🍃 🌱', floor: '#6fae55', hero: '🦖 🦕', stickers: '🦖 🦕 🌋 🥚 🌿 🌴 🍃 🐊 🐢 🍖',
+    asks: ['공룡은 어떤 소리를 낼까요?', '가장 큰 공룡은 어떻게 걸을까요?', '날개 달린 공룡은 어떻게 날까요?', '알에서 막 나온 아기 공룡은 어떤 모습일까요?', '화산이 펑 터지면 어떤 얼굴이 될까요?', '공룡 친구와 무엇을 하고 놀까요?'] },
+  ocean: { group: 'dream', name: '바닷속 여행', icon: '🐠', ink: '#17618c', sky: ['#a6e3f7', '#3d9fd6'], pat: '🐠 🐟 🐚', floor: '#ffe3a6', hero: '🐙 🐢', stickers: '🐠 🐟 🐡 🐙 🦀 🐬 🐳 🦈 🐚 🐢',
+    asks: ['문어는 어떻게 움직일까요?', '상어를 만나면 어떤 얼굴이 될까요?', '물속에서는 어떻게 헤엄칠까요?', '꽃게는 어떻게 걸을까요?', '물고기는 입을 어떻게 움직일까요?', '바닷속 친구에게 어떻게 인사할까요?'] },
+  kingdom: { group: 'dream', name: '왕국 파티', icon: '👑', ink: '#7a3fa3', sky: ['#efe0ff', '#cfb0f2'], pat: '💎 ✨ 👑', floor: '#ffffff', hero: '🏰 🎁', stickers: '👑 💎 💍 🏰 🦄 🔔 🌹 🎩 🐴 🍰',
+    asks: ['임금님은 어떻게 앉을까요?', '파티에서는 어떤 춤을 출까요?', '왕관을 쓰면 어떤 얼굴이 될까요?', '손님에게 어떻게 인사할까요?', '요술봉이 있다면 무엇을 하고 싶나요?', '왕국을 지키는 기사는 어떤 모습일까요?'] },
+  animal: { group: 'dream', name: '동물 친구들', icon: '🐻', ink: '#8f5a2c', sky: ['#fff3dc', '#f3d9ae'], pat: '🐾 🐾 🍀', floor: '#a8d58a', hero: '🐻 🐰', stickers: '🐶 🐱 🐰 🐻 🐼 🦁 🐯 🐵 🐸 🐾',
+    asks: ['토끼 귀는 어떻게 만들까요?', '사자는 어떤 표정일까요?', '코끼리 코는 어떻게 움직일까요?', '고양이는 어떻게 기지개를 켤까요?', '개구리는 어떻게 뛸까요?', '가장 좋아하는 동물은 어떤 모습인가요?'] },
+  birthday: { group: 'dream', name: '생일 파티', icon: '🎂', ink: '#c2437a', sky: ['#fff6cf', '#ffe0ea'], pat: '🎈 🎉 🍬', floor: '#ffadc6', hero: '🎂 🎁', stickers: '🎂 🎈 🎁 🎉 🎊 🍰 🍭 🍬 🍓 🎶',
+    asks: ['촛불을 어떻게 끌까요?', '친구를 어떻게 축하해 줄까요?', '선물을 받으면 어떤 얼굴이 될까요?', '맛있는 케이크를 먹으면 어떤 얼굴이 될까요?', '생일 축하 춤은 어떻게 출까요?', '고마운 마음을 어떻게 나타낼까요?'] },
+  spring: { group: 'season', art: true, name: '봄 소풍', icon: '🌸', ink: '#b0486f', sky: ['#ffe3ee', '#fff8e6'], pat: '🌸 🌸 🌷', floor: '#b9e08f', hero: '🌷 🐣', stickers: '🌸 🌷 🌼 🌻 🦋 🐝 🐞 🐣 🌱 🍓',
+    asks: ['꽃향기를 맡으면 어떤 얼굴이 될까요?', '나비처럼 어떻게 날아 볼까요?', '새싹은 어떻게 쏘옥 자라날까요?', '소풍 가서 무엇을 먹고 싶나요?', '꽃잎이 떨어지면 어떻게 받을까요?', '봄에게 어떻게 인사할까요?'] },
+  summer: { group: 'season', art: true, name: '여름 바다', icon: '🏖️', ink: '#17618c', sky: ['#8fd9f7', '#e6f9ff'], pat: '🌞 🍉 🐚', floor: '#ffe6ad', hero: '🍉 🐚', stickers: '🌞 🍉 🍦 🍧 🐬 🐠 🐚 🌊 🌴 🍍',
+    asks: ['차가운 물이 닿으면 어떤 얼굴이 될까요?', '수박을 어떻게 먹을까요?', '파도가 오면 어떻게 할까요?', '갈매기는 어떻게 날까요?', '햇볕이 뜨거우면 어떻게 할까요?', '모래로 무엇을 만들고 싶나요?'] },
+  autumn: { group: 'season', art: true, name: '가을 숲', icon: '🍁', ink: '#9a4714', sky: ['#ffe9c2', '#ffd3a0'], pat: '🍁 🍂 🌰', floor: '#e09a4c', hero: '🐿️ 🍄', stickers: '🍁 🍂 🌰 🍎 🍐 🍇 🍠 🍄 🐿️ 🌕',
+    asks: ['낙엽이 떨어지면 어떻게 받을까요?', '다람쥐는 도토리를 어떻게 먹을까요?', '바람이 불면 나무는 어떻게 움직일까요?', '뾰족한 밤송이를 만지면 어떤 얼굴이 될까요?', '맛있는 열매를 보면 어떤 얼굴이 될까요?', '낙엽 위에 누우면 어떤 기분일까요?'] },
+  winter: { group: 'season', art: true, name: '겨울 눈놀이', icon: '⛄', ink: '#2f5f9a', sky: ['#a9cdf3', '#eaf4ff'], pat: '❄️ ❄️ ⛄', floor: '#ffffff', hero: '⛄ 🐧', stickers: '⛄ ❄️ 🎄 🎁 🎅 🦌 🐧 🧣 🧤 🔔',
+    asks: ['눈사람은 어떤 모양일까요?', '펭귄은 어떻게 걸을까요?', '추운 친구를 어떻게 따뜻하게 해 줄까요?', '추우면 몸을 어떻게 할까요?', '눈송이를 만나면 어떤 얼굴이 될까요?', '눈덩이를 어떻게 굴릴까요?'] },
 };
-const COMMON = '❤️ ⭐ 🌈 👑 🎀 🎩 🕶️ 🎈 🎵 💖 ✨ 😊 😆 👍 🐶 🐱';
-/* 배경 그림: images/ 폴더에 spring-v.png(세로), spring-h.png(가로)처럼 넣으면 자동으로 쓴다. jpg도 된다. */
+const GROUPS = { dream: '🌈 상상 나라', season: '🍀 계절 나라' };
+const COMMON = '❤️ ⭐ 🌈 👑 🎀 🎩 🕶️ 🎈 🎵 💖 ✨ 😊 😆 👍';
 
+/* 길쭉한 띠: 세로 1:3, 가로 3:1 */
 const SHAPES = {
-  v: { W: 1080, H: 1920, w: 760, h: 395, at: (i) => [160, 70 + i * 417], foot: [540, 1818] },
-  h: { W: 1920, H: 1080, w: 425, h: 660, at: (i) => [68 + i * 453, 110], foot: [960, 925] },
+  v: { W: 1200, H: 3600, w: 1060, h: 750, at: (i) => [70, 70 + i * 785] },
+  h: { W: 3600, H: 1200, w: 835, h: 820, at: (i) => [70 + i * 875, 70] },
 };
+let shape = 'v', group = 'season', concept = 'spring', screen = 'shape', run = 0, stream = null, facing = 'user', sound = true;
+let taken = [], order = [], stickers = [], picked = null, base = null, view = 'all';
+const chosen = () => order.map((i) => taken[i]);
 
-let shape = 'v', season = ['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][new Date().getMonth()];
-let photos = [], stickers = [], picked = null, screen = 'start', run = 0, stream = null, facing = 'user', sound = true, base = null;
-
-/* ───── 배경 ───── */
-const images = {}, drawn = {};
-function loadImages(ready) {
-  for (const s in SEASONS) for (const o of ['v', 'h']) {
-    const tryExt = (list) => { if (!list.length) return; const i = new Image();
-      i.onload = () => { images[s + o] = i; ready(); }; i.onerror = () => tryExt(list.slice(1)); i.src = `images/${s}-${o}.${list[0]}`; };
-    tryExt(['png', 'jpg']);
-  }
+/* ───── 프레임 ───── */
+const art = {}, drawn = {};
+const EMOJI = "'Apple Color Emoji','Noto Color Emoji','Segoe UI Emoji',sans-serif";
+function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function emoji(g, e, x, y, size, r = 0, a = 1) { g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(r); g.fillStyle = '#000'; g.font = `${size}px ${EMOJI}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, 0, 0); g.restore(); }
+function drawFrame(id, o) {
+  const c = CONCEPTS[id], { W, H } = SHAPES[o], bg = canvas(W, H), top = canvas(W, H), g = bg.getContext('2d'), t = top.getContext('2d');
+  let seed = 9; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, c.sky[0]); q.addColorStop(1, c.sky[1]); g.fillStyle = q; g.fillRect(0, 0, W, H);
+  const pat = c.pat.split(' '), hero = c.hero.split(' ');
+  for (let y = 40, n = 0; y < H - 200; y += 115) for (let x = (n % 2) * 60 + 20; x < W; x += 125, n++) emoji(g, pat[n % 3], x + rnd() * 30, y + rnd() * 40, 44 + rnd() * 22, rnd() - .5, .75);
+  g.fillStyle = c.floor; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 20) g.lineTo(x, H - 120 + Math.sin(x / 190) * 18); g.lineTo(W, H); g.fill();
+  const s = o === 'v' ? 230 : 190, b = H - (o === 'v' ? 150 : 115);
+  emoji(g, hero[0], 145, b, s); emoji(g, hero[1], W - 145, b, s);
+  if (o === 'h') { emoji(g, hero[1], W * .27, b, s * .8); emoji(g, hero[0], W * .73, b, s * .8); }
+  emoji(t, c.icon, W - 100, 105, 190, .2); emoji(t, pat[0], 80, 90, 130, -.2);
+  if (o === 'v') [900, 1620, 2390, 3010].forEach((y, i) => emoji(t, pat[i % 3], i % 2 ? 58 : W - 58, y, 92, i % 2 ? -.25 : .25));
+  return { bg, top };
 }
-function background(s, o) {
-  const { W, H } = SHAPES[o], img = images[s + o];
-  if (img) return img;
-  if (!drawn[s + o]) { const c = document.createElement('canvas'); c.width = W; c.height = H; paintSeason(c.getContext('2d'), s, W, H); drawn[s + o] = c; }
-  return drawn[s + o];
+function frame(id, o) { return art[id + o] || (drawn[id + o] ||= drawFrame(id, o)); }
+function loadArt(ready) {
+  const get = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+  for (const id in CONCEPTS) if (CONCEPTS[id].art) for (const o of ['v', 'h'])
+    Promise.all([get(`frames/${id}-${o}.webp`), get(`frames/${id}-${o}-top.webp`)]).then(([bg, top]) => { art[id + o] = { bg, top }; ready(); }, () => {});
 }
-function cover(g, src, sw, sh, x, y, w, h) {
-  const k = Math.max(w / sw, h / sh), cw = w / k, ch = h / k;
-  g.drawImage(src, (sw - cw) / 2, (sh - ch) / 2, cw, ch, x, y, w, h);
-}
-function paintSeason(g, s, W, H) {
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const oval = (x, y, a, b, c, r = 0) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, a, b, r, 0, 7); g.fill(); };
-  const sky = (a, b) => { const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, a); q.addColorStop(1, b); g.fillStyle = q; g.fillRect(0, 0, W, H); };
-  const hill = (y, amp, c, ph = 0) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 10) g.lineTo(x, y + Math.sin(x / W * 6.28 * 1.3 + ph) * amp); g.lineTo(W, H); g.fill(); };
-  const scatter = (n, f) => { for (let i = 0; i < n; i++) f(rnd() * W, rnd() * H * .86, .6 + rnd() * .8, rnd() * 6.28); };
-  const flower = (x, y, r, c, mid) => { for (let i = 0; i < 5; i++) { const a = i * 1.2566 - 1.57; oval(x + Math.cos(a) * r * .62, y + Math.sin(a) * r * .62, r * .5, r * .4, c, a); } oval(x, y, r * .25, r * .25, mid); };
-  const cloud = (x, y, r) => { for (const [dx, dy, k] of [[-1, .2, .7], [0, 0, 1], [1, .2, .75], [0, .4, .9]]) oval(x + dx * r, y + dy * r, r * k, r * k * .75, 'rgba(255,255,255,.9)'); };
-  if (s === 'spring') {
-    sky('#ffe3ee', '#fff8e6');
-    scatter(75, (x, y, k, a) => oval(x, y, 15 * k, 9 * k, '#ffb9d1', a));
-    g.strokeStyle = '#a97860'; g.lineCap = 'round';
-    for (const m of [0, 1]) { const X = (x) => m ? W - x : x;
-      g.lineWidth = 16; g.beginPath(); g.moveTo(X(-10), 30); g.quadraticCurveTo(X(90), 60, X(110), 330); g.stroke();
-      g.lineWidth = 10; g.beginPath(); g.moveTo(X(40), 40); g.quadraticCurveTo(X(200), 20, X(330), 50); g.stroke();
-      for (const [x, y, r] of [[30, 45, 44], [100, 110, 48], [55, 170, 40], [118, 230, 44], [95, 325, 46], [170, 35, 42], [255, 45, 36], [330, 48, 38], [40, 270, 30]]) flower(X(x), y, r, r > 41 ? '#ff9dbf' : '#ffc3d8', '#ffe27a'); }
-    hill(H - 190, 20, '#c5e8a4'); hill(H - 105, 16, '#9dd67d', 2);
-    for (let i = 0; i < W / 90; i++) { const x = 45 + i * 90, y = H - 62 - rnd() * 45, c = ['#ff7d9c', '#ffd04f', '#ff9f68', '#c79bf2'][i % 4];
-      g.strokeStyle = '#4f9d4c'; g.lineWidth = 7; g.beginPath(); g.moveTo(x, y); g.lineTo(x, H); g.stroke();
-      oval(x + 14, H - 24, 9, 24, '#62b35c', .5); oval(x - 10, y, 13, 25, c, -.25); oval(x + 10, y, 13, 25, c, .25); oval(x, y, 12, 27, c); }
-  } else if (s === 'summer') {
-    sky('#8fd9f7', '#e6f9ff');
-    g.strokeStyle = '#ffd84d'; g.lineWidth = 13; g.lineCap = 'round';
-    for (let i = 0; i < 12; i++) { const a = i * .5236; g.beginPath(); g.moveTo(W - 85 + Math.cos(a) * 90, 85 + Math.sin(a) * 90); g.lineTo(W - 85 + Math.cos(a) * 122, 85 + Math.sin(a) * 122); g.stroke(); }
-    oval(W - 85, 85, 72, 72, '#ffd84d');
-    cloud(85, 95, 58); cloud(75, H * .34, 45); cloud(W - 70, H * .46, 48); if (W > H) { cloud(W * .42, 62, 40); cloud(W * .68, 58, 34); }
-    hill(H - 320, 14, '#74cdea'); hill(H - 255, 16, '#4bb8df', 2); hill(H - 195, 14, '#ffffff', 4); hill(H - 180, 14, '#ffe6ad', 4);
-    const star = (x, y, r) => { g.fillStyle = '#ff9d6e'; g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * .6283 - 1.57, q = i % 2 ? r * .5 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = '#ff9d6e'; g.stroke(); g.fill(); };
-    star(100, H - 85, 42); star(W - 260, H - 45, 24);
-    g.strokeStyle = '#fff'; g.lineWidth = 10; g.beginPath(); g.moveTo(W - 105, H - 215); g.lineTo(W - 105, H - 45); g.stroke();
-    ['#ff7a7a', '#fff', '#ff7a7a', '#fff', '#ff7a7a'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.moveTo(W - 105, H - 215); g.arc(W - 105, H - 130, 95, Math.PI * (1 + i / 5), Math.PI * (1 + (i + 1) / 5)); g.fill(); });
-    for (let i = 0; i < 26; i++) oval(rnd() * W, H - 20 - rnd() * 110, 5, 4, '#efca80');
-  } else if (s === 'autumn') {
-    sky('#ffe9c2', '#ffd3a0');
-    const leaf = (x, y, k, a, c) => { g.save(); g.translate(x, y); g.rotate(a); g.scale(k, k); g.fillStyle = c; g.beginPath(); g.moveTo(0, -36); g.quadraticCurveTo(32, -8, 0, 36); g.quadraticCurveTo(-32, -8, 0, -36); g.fill(); g.strokeStyle = 'rgba(110,50,10,.45)'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -24); g.lineTo(0, 50); g.stroke(); g.restore(); };
-    const cs = ['#e8622c', '#f29a2e', '#d9432f', '#f5bf3c', '#b9632a'];
-    scatter(60, (x, y, k, a) => leaf(x, y, k * .8, a, cs[Math.floor(rnd() * 5)]));
-    for (const m of [0, 1]) for (let i = 0; i < 24; i++) { const x = rnd() * 270, y = rnd() * (270 - x) * 1.1; leaf(m ? W - x : x, y, 1.35, rnd() * 6.28, cs[i % 5]); }
-    hill(H - 200, 22, '#f0b45c'); hill(H - 110, 18, '#d98a3d', 2);
-    for (const [x, y, k] of [[85, H - 95, 1], [165, H - 55, .65], [W - 90, H - 85, 1.05]]) { oval(x, y + 38 * k, 21 * k, 42 * k, '#fff3dc'); g.fillStyle = '#d9432f'; g.beginPath(); g.ellipse(x, y + 12 * k, 62 * k, 58 * k, 0, Math.PI, 0); g.fill(); for (const [a, b, r] of [[-28, -8, 9], [4, -26, 11], [30, -4, 8]]) oval(x + a * k, y + b * k, r * k, r * k, '#fff'); }
-    for (let i = 0; i < 22; i++) leaf(rnd() * W, H - 8 - rnd() * 34, .9, rnd() * 6.28, cs[i % 5]);
-  } else {
-    sky('#a9cdf3', '#eaf4ff');
-    scatter(130, (x, y, k) => oval(x, y, 8 * k, 8 * k, 'rgba(255,255,255,.95)'));
-    g.strokeStyle = '#fff'; g.lineCap = 'round';
-    for (const [x, y, r] of [[78, 90, 54], [W - 80, 110, 60], [70, H * .36, 40], [W - 72, H * .5, 44]]) for (let i = 0; i < 6; i++) { g.save(); g.translate(x, y); g.rotate(i * 1.0472); g.lineWidth = 8; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -r); g.moveTo(-r * .28, -r * .85); g.lineTo(0, -r * .58); g.lineTo(r * .28, -r * .85); g.stroke(); g.restore(); }
-    hill(H - 210, 22, '#d5e6f9');
-    const tree = (x, y, k) => { g.fillStyle = '#8a6250'; g.fillRect(x - 10 * k, y - 10, 20 * k, 40 * k); for (let i = 0; i < 3; i++) { const t = y - i * 52 * k, w = (78 - i * 17) * k; g.fillStyle = '#4b9a80'; g.beginPath(); g.moveTo(x - w, t); g.lineTo(x, t - 95 * k); g.lineTo(x + w, t); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x - w * .42, t - 55 * k); g.lineTo(x, t - 95 * k); g.lineTo(x + w * .42, t - 55 * k); g.quadraticCurveTo(x, t - 38 * k, x - w * .42, t - 55 * k); g.fill(); } };
-    tree(90, H - 110, 1.05); tree(205, H - 90, .65);
-    hill(H - 95, 15, '#fff', 2);
-    const x = W - 105, y = H - 75; oval(x, y, 64, 58, '#fff'); oval(x, y, 64, 58, 'rgba(170,200,235,.25)'); oval(x, y - 88, 46, 44, '#fff'); oval(x, y - 88, 46, 44, 'rgba(170,200,235,.2)');
-    for (const d of [-16, 16]) { oval(x + d, y - 95, 5, 6, '#3b3355'); oval(x + d * 1.7, y - 80, 8, 5, '#ffb3bd'); }
-    oval(x + 4, y - 83, 15, 5, '#ff9447', .1); g.fillStyle = '#e8584f'; g.beginPath(); g.roundRect(x - 44, y - 58, 88, 18, 9); g.roundRect(x + 14, y - 52, 20, 50, 8); g.fill();
-    for (const d of [2, 24]) oval(x - 8, y - 8 + d, 5, 5, '#3b3355');
-  }
+/* 네컷 한 장 그리기. numbers면 빈칸에 번호를 넣는다 */
+function drawStrip(g, id, o, pics, numbers = false) {
+  const s = SHAPES[o], f = frame(id, o), c = CONCEPTS[id];
+  g.drawImage(f.bg, 0, 0, s.W, s.H);
+  for (let i = 0; i < 4; i++) { const [x, y] = s.at(i);
+    g.fillStyle = '#fff'; g.beginPath(); g.roundRect(x - 9, y - 9, s.w + 18, s.h + 18, 45); g.fill();
+    g.save(); g.beginPath(); g.roundRect(x, y, s.w, s.h, 36); g.clip();
+    if (pics[i]) g.drawImage(pics[i], x, y, s.w, s.h); else { g.fillStyle = '#f4f1ea'; g.fillRect(x, y, s.w, s.h); }
+    g.restore();
+    if (numbers && !pics[i]) { g.fillStyle = '#c9c2b4'; g.font = "360px Jua, sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(i + 1, x + s.w / 2, y + s.h / 2 + 20); } }
+  g.drawImage(f.top, 0, 0, s.W, s.H);
+  const d = new Date(), day = `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`;
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = 'rgba(255,255,255,.95)'; g.fillStyle = c.ink;
+  const put = (t, x, y, size) => { g.font = `${size}px Jua, 'Malgun Gothic', sans-serif`; g.lineWidth = size * .24; g.strokeText(t, x, y); g.fillText(t, x, y); };
+  if (o === 'v') { put(NAME, 600, 3262, 100); put(`${c.name} · ${day}`, 600, 3350, 50); } else put(`${NAME} · ${c.name} · ${day}`, 1800, 958, 72);
 }
 
 /* ───── 화면 바꾸기 ───── */
-const TITLES = { start: '📸 계절 네컷 사진관', shoot: '📷 어떤 모습으로 찍을까요?', review: '👀 다시 찍고 싶은 사진을 눌러요', deco: '🎨 스티커로 꾸며요', done: '🎉 완성했어요!' };
-function show(name) {
-  screen = name;
-  for (const s in TITLES) $(s).hidden = s !== name;
-  $('title').textContent = TITLES[name];
-  $('again').hidden = name === 'start';
-}
-function pressed(box, attr, value) { for (const b of $(box).querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset[attr] === value); }
-function drawStart() {
-  document.body.style.setProperty('--bg', SEASONS[season].bg);
-  $('seasons').className = 'row ' + shape;
-  $('seasons').replaceChildren(...Object.entries(SEASONS).map(([k, s]) => {
-    const b = document.createElement('button'), c = document.createElement('canvas'), o = SHAPES[shape];
-    b.className = 'pick'; b.dataset.season = k; c.width = o.W / 3; c.height = o.H / 3;
-    const g = c.getContext('2d'); g.scale(1 / 3, 1 / 3); drawPaper(g, k, []);
-    b.append(c, `${s.icon} ${s.name}`); b.onclick = () => { season = k; pressed('seasons', 'season', k); document.body.style.setProperty('--bg', s.bg); say(s.name); };
-    return b;
-  }));
-  pressed('shapes', 'shape', shape); pressed('seasons', 'season', season);
+const TITLES = { shape: '📸 길쭉하게 세울까요, 옆으로 눕힐까요?', frame: '🖼️ 오늘은 어떤 세상으로 떠나 볼까요?', shoot: '📷 여섯 장을 찍어요', choose: '💛 마음에 드는 사진 네 장을 골라요', deco: '🎨 무엇을 더 붙이면 재미있을까요?', done: '🎉 완성했어요!' };
+function show(name) { screen = name; for (const s in TITLES) $(s).hidden = s !== name; $('title').textContent = TITLES[name]; $('again').hidden = name === 'shape'; }
+const speakTitle = () => say(TITLES[screen].replace(/^\S+ /, ''));
+function press(box, attr, value) { for (const b of $(box).querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset[attr] === String(value)); }
+function button(text, data, click) { const b = document.createElement('button'); b.textContent = text; Object.assign(b.dataset, data); b.onclick = click; return b; }
+function drawFrames() {
+  $('groups').replaceChildren(...Object.entries(GROUPS).map(([k, n]) => button(n, { group: k }, () => { group = k; if (CONCEPTS[concept].group !== k) concept = Object.keys(CONCEPTS).find((c) => CONCEPTS[c].group === k); drawFrames(); })));
+  press('groups', 'group', group); $('frames').className = shape;
+  $('frames').replaceChildren(...Object.entries(CONCEPTS).filter(([, c]) => c.group === group).map(([k, c]) => {
+    const s = SHAPES[shape], p = canvas(s.W / 5, s.H / 5), g = p.getContext('2d'), b = button('', { concept: k }, () => { concept = k; press('frames', 'concept', k); say(c.name); });
+    g.scale(.2, .2); drawStrip(g, k, shape, []); b.append(p, `${c.icon} ${c.name}`); return b; }));
+  press('frames', 'concept', concept);
 }
 function reset() {   // 사진은 이 화면의 기억 속에만 있고, 여기서 모두 지운다
-  run++; stopCamera(); hush(); photos = []; stickers = []; picked = null; base = null;
+  run++; stopCamera(); hush(); clearShots();
   if ($('result').src) { URL.revokeObjectURL($('result').src); $('result').removeAttribute('src'); }
-  $('shots').replaceChildren(); $('paper').width = $('paper').height = 1; $('pop').hidden = true;
-  drawStart(); show('start');
+  $('sheet').replaceChildren(); $('pop').hidden = true; show('shape');
 }
+function clearShots() { taken = []; order = []; stickers = []; picked = null; base = null; view = 'all'; $('shots').replaceChildren(); for (const c of ['paper', 'mini']) $(c).width = $(c).height = 1; }
 
 /* ───── 소리 ───── */
 let audio = null;
@@ -275,22 +260,26 @@ function stopCamera() { if (stream) stream.getTracks().forEach((t) => t.stop());
 async function openCamera(my) {
   stopCamera();
   if (!navigator.mediaDevices) throw { name: 'NotSupported' };
-  const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 960 } } });
+  const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1440 } } });
   if (my !== run) { s.getTracks().forEach((t) => t.stop()); return; }
   stream = s; const v = $('video'); v.srcObject = s; await v.play();
   v.classList.toggle('mirror', s.getVideoTracks()[0].getSettings().facingMode !== 'environment');
 }
 function snap() {
-  const o = SHAPES[shape], v = $('video'), c = document.createElement('canvas'); c.width = o.w; c.height = o.h;
-  const g = c.getContext('2d'); if (v.classList.contains('mirror')) { g.translate(o.w, 0); g.scale(-1, 1); }
-  cover(g, v, v.videoWidth, v.videoHeight, 0, 0, o.w, o.h); return c;
+  const o = SHAPES[shape], v = $('video'), c = canvas(o.w, o.h), g = c.getContext('2d');
+  if (v.classList.contains('mirror')) { g.translate(o.w, 0); g.scale(-1, 1); }
+  const k = Math.max(o.w / v.videoWidth, o.h / v.videoHeight), w = o.w / k, h = o.h / k;
+  g.drawImage(v, (v.videoWidth - w) / 2, (v.videoHeight - h) / 2, w, h, 0, 0, o.w, o.h); return c;
 }
-let todo = [];
-async function shoot(list) {
-  const my = ++run; todo = [...list]; const o = SHAPES[shape];
-  $('finder').style.setProperty('--r', o.w / o.h); $('camfail').hidden = true; $('count').textContent = '';
-  const dots = (now) => $('dots').replaceChildren(...[0, 1, 2, 3].map((i) => { const d = document.createElement('span'); d.className = i === now ? 'now' : photos[i] ? 'done' : ''; d.textContent = photos[i] && i !== now ? '✔' : i + 1; return d; }));
-  dots(todo[0]); $('ask').textContent = '카메라를 켜고 있어요'; show('shoot');
+function drawGuide() {   // 프레임 꾸밈이 얼굴을 가리지 않게 자리를 미리 보여 준다
+  const o = SHAPES[shape], c = $('guide'), g = c.getContext('2d'); c.width = o.w; c.height = o.h; g.globalAlpha = .75;
+  for (const i of shape === 'v' ? [0] : [0, 3]) { const [x, y] = o.at(i); g.drawImage(frame(concept, shape).top, -x, -y, o.W, o.H); }
+}
+async function shoot() {
+  const my = ++run, o = SHAPES[shape];
+  $('finder').style.setProperty('--r', o.w / o.h); $('camfail').hidden = true; $('count').textContent = ''; drawGuide();
+  const dots = (now) => $('dots').replaceChildren(...Array.from({ length: SHOTS }, (_, i) => { const d = document.createElement('span'); d.className = i === now ? 'now' : taken[i] ? 'done' : ''; d.textContent = taken[i] ? '✔' : i + 1; return d; }));
+  dots(taken.length); $('ask').textContent = '카메라를 켜고 있어요'; show('shoot');
   try { await openCamera(my); }
   catch (e) {
     if (my !== run) return;
@@ -298,106 +287,111 @@ async function shoot(list) {
     $('failText').textContent = e.name === 'NotAllowedError' ? '선생님, 브라우저 설정에서 이 사이트의 카메라를 허용해 주세요.' : e.name === 'NotFoundError' ? '선생님, 이 기기에서 카메라를 찾지 못했어요.' : '선생님, 다른 앱이 카메라를 쓰고 있는지, 주소가 https로 시작하는지 확인해 주세요.';
     $('camfail').hidden = false; return;
   }
-  while (todo.length) {
+  if (my !== run) return;
+  if (!taken.length) { const t = '그림에 얼굴이 숨지 않으려면 어디에 서면 좋을까요?'; $('ask').textContent = t; say(t); await wait(4500); }
+  while (taken.length < SHOTS) {
     if (my !== run) return;
-    const i = todo[0], q = SEASONS[season].asks[i]; dots(i); $('ask').textContent = q; say(q);
+    const q = CONCEPTS[concept].asks[taken.length]; dots(taken.length); $('ask').textContent = q; say(q);
     await wait(2600);
     for (let n = SECONDS; n; n--) { if (my !== run) return; $('count').textContent = n; beep(n === 1 ? 880 : 560); await wait(1000); }
     if (my !== run) return;
-    $('count').textContent = ''; photos[i] = snap(); beep(1300, .2);
+    $('count').textContent = ''; taken.push(snap()); beep(1300, .2); last = Date.now();
     $('flash').classList.remove('on'); void $('flash').offsetWidth; $('flash').classList.add('on');
-    todo.shift(); dots(-1); await wait(900);
+    dots(-1); await wait(900);
   }
   if (my !== run) return;
-  stopCamera(); review();
+  stopCamera(); order = []; openChoose(); speakTitle();
 }
-function review() {
-  $('shots').className = shape;
-  $('shots').replaceChildren(...photos.map((p, i) => { const b = document.createElement('button'), t = document.createElement('b'); t.textContent = '🔄 다시'; b.setAttribute('aria-label', `${i + 1}번 사진 다시 찍기`); b.append(p, t); b.onclick = () => shoot([i]); return b; }));
-  show('review');
+
+/* ───── 네 장 고르기 ───── */
+function openChoose() {
+  $('choose').className = 'screen ' + shape;
+  $('shots').replaceChildren(...taken.map((p, i) => { const b = button('', { i }, () => { const at = order.indexOf(i); if (at >= 0) order.splice(at, 1); else if (order.length < 4) order.push(i); else { say('네 장을 다 골랐어요. 바꾸고 싶은 사진을 한 번 더 눌러요.'); return; } beep(700); drawChoose(); }); b.setAttribute('aria-label', `${i + 1}번째 사진`); b.append(p); return b; }));
+  drawChoose(); show('choose');
+}
+function drawChoose() {
+  [...$('shots').children].forEach((b, i) => { b.querySelector('b')?.remove(); const at = order.indexOf(i); b.setAttribute('aria-pressed', at >= 0); if (at >= 0) { const n = document.createElement('b'); n.textContent = at + 1; b.append(n); } });
+  const s = SHAPES[shape], c = $('mini'); c.width = s.W / 3; c.height = s.H / 3; const g = c.getContext('2d'); g.scale(1 / 3, 1 / 3); drawStrip(g, concept, shape, chosen(), true);
+  $('toDeco').disabled = order.length !== 4;
 }
 
 /* ───── 꾸미기 ───── */
-function drawPaper(g, s, pics) {
-  const o = SHAPES[shape], b = background(s, shape);
-  cover(g, b, b.naturalWidth || b.width, b.naturalHeight || b.height, 0, 0, o.W, o.H);
-  for (let i = 0; i < 4; i++) { const [x, y] = o.at(i);
-    g.fillStyle = '#fff'; g.beginPath(); g.roundRect(x - 10, y - 10, o.w + 20, o.h + 20, 26); g.fill();
-    g.save(); g.beginPath(); g.roundRect(x, y, o.w, o.h, 18); g.clip();
-    if (pics[i]) g.drawImage(pics[i], x, y); else { g.fillStyle = SEASONS[s].bg; g.fillRect(x, y, o.w, o.h); } g.restore(); }
-  const d = new Date(), t = `${FOOTER}  ${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`;
-  g.font = "46px Jua, 'Malgun Gothic', sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle';
-  const w = g.measureText(t).width + 64; g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.roundRect(o.foot[0] - w / 2, o.foot[1] - 40, w, 80, 40); g.fill();
-  g.fillStyle = SEASONS[s].ink; g.fillText(t, o.foot[0], o.foot[1] + 3);
+function box() {   // 지금 보고 있는 부분: 전체 또는 사진 한 칸
+  const s = SHAPES[shape]; if (view === 'all') return { x: 0, y: 0, w: s.W, h: s.H };
+  const [x, y] = s.at(view), m = 65; return { x: x - m, y: y - m, w: s.w + m * 2, h: s.h + m * 2 };
 }
-function makeBase() { const o = SHAPES[shape]; base = document.createElement('canvas'); base.width = o.W; base.height = o.H; drawPaper(base.getContext('2d'), season, photos); }
-function render(marks = true) {
-  if (!base) return; const c = $('paper'), g = c.getContext('2d'); g.drawImage(base, 0, 0);
-  for (const s of stickers) { g.save(); g.translate(s.x, s.y); g.rotate(s.r); g.fillStyle = '#000'; g.font = `${s.size}px 'Apple Color Emoji','Noto Color Emoji','Segoe UI Emoji',sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s.e, 0, 0); g.restore();
-    if (marks && s === picked) { g.save(); g.setLineDash([18, 13]); g.lineWidth = 12; g.strokeStyle = '#fff'; g.beginPath(); g.arc(s.x, s.y, s.size * .72, 0, 7); g.stroke(); g.lineWidth = 6; g.strokeStyle = '#ff6b2c'; g.stroke(); g.restore(); } }
-  for (const b of $('edit').children) b.disabled = !picked;
+function setView(v) { view = v; const b = box(); $('paper').width = b.w; $('paper').height = b.h; picked = null; press('views', 'v', v); render(); }
+function makeBase() { const s = SHAPES[shape]; base = canvas(s.W, s.H); drawStrip(base.getContext('2d'), concept, shape, chosen()); }
+function paint(g, marks) {
+  g.drawImage(base, 0, 0);
+  for (const s of stickers) { emoji(g, s.e, s.x, s.y, s.size, s.r);
+    if (marks && s === picked) { g.save(); g.setLineDash([22, 15]); g.lineWidth = 15; g.strokeStyle = '#fff'; g.beginPath(); g.arc(s.x, s.y, s.size * .72, 0, 7); g.stroke(); g.lineWidth = 8; g.strokeStyle = '#ff6b2c'; g.stroke(); g.restore(); } }
 }
-function openDeco() { const o = SHAPES[shape]; $('paper').width = o.W; $('paper').height = o.H; makeBase(); drawTools(); render(); show('deco'); }
-function drawTools() {
-  document.body.style.setProperty('--bg', SEASONS[season].bg);
-  $('tabs').replaceChildren(...Object.entries(SEASONS).map(([k, s]) => { const b = document.createElement('button'); b.textContent = `${s.icon} ${s.name}`; b.dataset.season = k; b.onclick = () => { season = k; makeBase(); drawTools(); render(); }; return b; }));
-  pressed('tabs', 'season', season);
-  $('stickers').replaceChildren(...(SEASONS[season].stickers + ' ' + COMMON).split(' ').map((e) => { const b = document.createElement('button'); b.textContent = e; b.setAttribute('aria-label', e + ' 붙이기'); b.onclick = () => add(e); return b; }));
-  $('stickers').scrollTop = 0;
+function render() { if (!base) return; const b = box(), g = $('paper').getContext('2d'); g.setTransform(1, 0, 0, 1, -b.x, -b.y); paint(g, true); for (const e of $('edit').children) e.disabled = !picked; }
+function openDeco() {
+  makeBase();
+  $('views').replaceChildren(button('🔍 전체', { v: 'all' }, () => setView('all')), ...[0, 1, 2, 3].map((i) => { const b = button(i + 1, { v: i }, () => setView(i)); b.setAttribute('aria-label', `${i + 1}번 사진 크게 보기`); return b; }));
+  $('stickers').replaceChildren(...[...new Set((CONCEPTS[concept].stickers + ' ' + COMMON).split(' '))].map((e) => { const b = button(e, {}, () => add(e)); b.setAttribute('aria-label', e + ' 붙이기'); return b; }));
+  $('stickers').scrollTop = 0; setView('all'); show('deco'); say('사진을 콕 누르면 크게 볼 수 있어요. ' + TITLES.deco.slice(3));
 }
 function add(e) {
-  const o = SHAPES[shape], n = stickers.length;
-  picked = { e, x: o.W / 2 + ((n * 97) % 360) - 180, y: o.H / 2 + ((n * 61) % 300) - 150, size: 170, r: 0 };
+  const b = box(), n = stickers.length;
+  picked = { e, x: b.x + b.w * (.35 + (n * .17) % .3), y: b.y + b.h * (.35 + (n * .11) % .3), size: view === 'all' ? 270 : 210, r: 0 };
   stickers.push(picked); beep(700); render();
 }
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), resize = (v) => clamp(v, 80, 800);
 $('edit').onclick = (ev) => { const d = ev.target.closest('button')?.dataset.do; if (!d || !picked) return;
-  if (d === 'big') picked.size = clamp(picked.size * 1.2, 70, 620); if (d === 'small') picked.size = clamp(picked.size / 1.2, 70, 620);
+  if (d === 'big') picked.size = resize(picked.size * 1.2); if (d === 'small') picked.size = resize(picked.size / 1.2);
   if (d === 'turn') picked.r += Math.PI / 12; if (d === 'del') { stickers = stickers.filter((s) => s !== picked); picked = null; } render(); };
-const fingers = new Map(); let grab = null;
-const spot = (e) => { const b = $('paper').getBoundingClientRect(), k = $('paper').width / b.width; return { x: (e.clientX - b.left) * k, y: (e.clientY - b.top) * k }; };
+const fingers = new Map(); let grab = null, tap = null;
+const spot = (e) => { const r = $('paper').getBoundingClientRect(), b = box(), k = b.w / r.width; return { x: b.x + (e.clientX - r.left) * k, y: b.y + (e.clientY - r.top) * k }; };
 const span = () => { const [a, b] = [...fingers.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, a: Math.atan2(b.y - a.y, b.x - a.x) }; };
 function regrab() { grab = null; if (!picked || !fingers.size) return; const f = [...fingers.values()];
   grab = f.length > 1 ? { ...span(), size: picked.size, r: picked.r } : { dx: picked.x - f[0].x, dy: picked.y - f[0].y }; }
-$('paper').onpointerdown = (e) => { if (fingers.size > 1) return; $('paper').setPointerCapture(e.pointerId); const p = spot(e); fingers.set(e.pointerId, p);
-  if (fingers.size === 1) { picked = [...stickers].reverse().find((s) => Math.hypot(s.x - p.x, s.y - p.y) < Math.max(s.size * .62, 80)) || null; if (picked) stickers = [...stickers.filter((s) => s !== picked), picked]; }
+$('paper').onpointerdown = (e) => { if (fingers.size > 1) return; $('paper').setPointerCapture(e.pointerId); const p = spot(e); fingers.set(e.pointerId, p); tap = null;
+  if (fingers.size === 1) { const had = picked; picked = [...stickers].reverse().find((s) => Math.hypot(s.x - p.x, s.y - p.y) < Math.max(s.size * .62, 80)) || null;
+    if (picked) stickers = [...stickers.filter((s) => s !== picked), picked]; else if (!had && view === 'all') tap = p; }
   regrab(); render(); };
-$('paper').onpointermove = (e) => { if (!fingers.has(e.pointerId)) return; fingers.set(e.pointerId, spot(e)); if (!grab || !picked) return;
-  if (fingers.size > 1) { const n = span(); picked.size = clamp(grab.size * n.d / grab.d, 70, 620); picked.r = grab.r + n.a - grab.a; }
-  else { const p = fingers.get(e.pointerId); picked.x = clamp(p.x + grab.dx, 0, $('paper').width); picked.y = clamp(p.y + grab.dy, 0, $('paper').height); }
+$('paper').onpointermove = (e) => { if (!fingers.has(e.pointerId)) return; const p = spot(e), s = SHAPES[shape]; fingers.set(e.pointerId, p); if (tap && Math.hypot(tap.x - p.x, tap.y - p.y) > 90) tap = null; if (!grab || !picked) return;
+  if (fingers.size > 1) { const n = span(); picked.size = resize(grab.size * n.d / grab.d); picked.r = grab.r + n.a - grab.a; }
+  else { const b = box(); picked.x = clamp(p.x + grab.dx, b.x, b.x + b.w); picked.y = clamp(p.y + grab.dy, b.y, b.y + b.h); }
   render(); };
-$('paper').onpointerup = $('paper').onpointercancel = (e) => { fingers.delete(e.pointerId); regrab(); };
+const lift = (e, ok) => { fingers.delete(e.pointerId); if (ok && tap && !fingers.size) { const s = SHAPES[shape], i = [0, 1, 2, 3].find((n) => { const [x, y] = s.at(n); return tap.x > x && tap.x < x + s.w && tap.y > y && tap.y < y + s.h; }); if (i !== undefined) setView(i); } tap = null; regrab(); };
+$('paper').onpointerup = (e) => lift(e, true); $('paper').onpointercancel = (e) => lift(e, false);
 
 /* ───── 완성 ───── */
-$('finish').onclick = () => { const my = run; picked = null; render(false);
-  $('paper').toBlob((b) => { if (my !== run) return; if ($('result').src) URL.revokeObjectURL($('result').src); $('result').src = URL.createObjectURL(b); show('done'); say($('ask2').textContent); }, 'image/png'); };
-$('save').onclick = () => { const a = document.createElement('a'), d = new Date(); a.href = $('result').src; a.download = `season-photo_${d.getMonth() + 1}-${d.getDate()}_${d.getHours()}-${d.getMinutes()}-${d.getSeconds()}.png`; a.click(); };
+$('finish').onclick = () => { const my = run, s = SHAPES[shape], c = canvas(s.W, s.H); picked = null; paint(c.getContext('2d'), false);
+  c.toBlob((b) => { if (my !== run) return; if ($('result').src) URL.revokeObjectURL($('result').src); const u = URL.createObjectURL(b); $('result').src = u;
+    $('sheet').className = shape; $('sheet').replaceChildren(...[0, 1].map(() => { const i = new Image(); i.src = u; return i; }));   // 한 장에 같은 네컷 2개
+    show('done'); say($('ask2').textContent); }, 'image/jpeg', .93); };
+$('save').onclick = () => { const a = document.createElement('a'), d = new Date(); a.href = $('result').src; a.download = `photo4_${d.getMonth() + 1}-${d.getDate()}_${d.getHours()}-${d.getMinutes()}-${d.getSeconds()}.jpg`; a.click(); };
 $('print').onclick = () => window.print();
 $('back').onclick = () => { hush(); show('deco'); render(); };
 $('next').onclick = () => ask('사진을 지우고 다음 친구가 찍을까요?', '아직이요');
-$('again').onclick = () => ask('사진을 지우고 처음으로 갈까요?', '계속 할래요');
+$('again').onclick = () => { if (screen === 'frame') reset(); else ask('사진을 지우고 처음으로 갈까요?', '계속 할래요'); };
 $('toDeco').onclick = openDeco;
-$('go').onclick = () => { photos = []; stickers = []; picked = null; shoot([0, 1, 2, 3]); };
-$('retry').onclick = () => shoot(todo);
-$('flip').onclick = () => { facing = facing === 'user' ? 'environment' : 'user'; if (todo.length) shoot(todo); };
+$('go').onclick = () => { hush(); clearShots(); shoot(); };
+$('reshoot').onclick = () => { clearShots(); shoot(); };
+$('retry').onclick = shoot;
+$('flip').onclick = () => { facing = facing === 'user' ? 'environment' : 'user'; if (taken.length < SHOTS) shoot(); };
 $('sound').onclick = () => { sound = !sound; if (!sound) hush(); $('sound').textContent = sound ? '🔊 소리' : '🔇 소리'; $('sound').setAttribute('aria-pressed', sound); };
-for (const b of $('shapes').children) b.onclick = () => { shape = b.dataset.shape; drawStart(); };
+for (const b of document.querySelectorAll('.shape')) b.onclick = () => { shape = b.dataset.shape; drawFrames(); show('frame'); speakTitle(); };
 
 /* ───── 묻기와 자동으로 지우기 ───── */
 let last = Date.now(), popUntil = 0;
 function ask(text, stay, until = 0) { $('popText').textContent = text; $('popStay').textContent = stay; popUntil = until; $('pop').hidden = false; }
 $('popStay').onclick = () => { $('pop').hidden = true; }; $('popGo').onclick = reset;
 addEventListener('pointerdown', () => { last = Date.now(); }, true);
-setInterval(() => { if (screen === 'start') return;
+setInterval(() => { if (screen === 'shape') return;
   if (!$('pop').hidden && popUntil) { if (Date.now() > popUntil) reset(); }
-  else if (Date.now() - last > IDLE) { const t = Date.now() + 20000; ask('아직 놀고 있나요? 곧 사진이 지워져요.', '네, 놀고 있어요', t); } }, 1000);
-document.addEventListener('visibilitychange', () => { if (screen !== 'shoot') return; if (document.hidden) { run++; stopCamera(); hush(); } else if (todo.length) shoot(todo); else review(); });
+  else if (Date.now() - last > IDLE) ask('아직 놀고 있나요? 곧 사진이 지워져요.', '네, 놀고 있어요', Date.now() + 20000); }, 1000);
+document.addEventListener('visibilitychange', () => { if (screen !== 'shoot') return; if (document.hidden) { run++; stopCamera(); hush(); } else if (taken.length < SHOTS) shoot(); else openChoose(); });
 addEventListener('pagehide', stopCamera);
 addEventListener('pageshow', (e) => { if (e.persisted) reset(); });
 
-const refresh = () => { if (screen === 'start') drawStart(); else if (screen === 'deco') { makeBase(); render(); } };
-drawStart(); show('start'); loadImages(refresh);
-document.fonts.load("46px Jua", FOOTER + '0123456789.').then(refresh).catch(() => {});
+const refresh = () => { if (screen === 'frame') drawFrames(); };
+show('shape'); loadArt(refresh);
+document.fonts.load('46px Jua', NAME + '0123456789.').then(refresh).catch(() => {});
 </script>
 </body>
 </html>
